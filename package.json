@@ -1,6 +1,6 @@
 {
   "name": "three",
-  "version": "0.177.0",
+  "version": "0.178.0",
   "description": "JavaScript 3D library",
   "type": "module",
   "main": "./build/three.cjs",
@@ -43,13 +43,13 @@
     "> 1%, not dead, not ie 11, not op_mini all"
   ],
   "scripts": {
-    "start": "npm run dev",
+    "start": "node init && npm run dev",
     "test": "npm run lint && npm run test-unit && npm run test-unit-addons",
-    "build": "rollup -c utils/build/rollup.config.js",
-    "build-module": "rollup -c utils/build/rollup.config.js --configOnlyModule",
-    "build-docs": "jsdoc -c utils/docs/jsdoc.config.json",
-    "dev": "node utils/build/dev.js && servez -p 8080",
-    "dev-ssl": "node utils/build/dev.js && servez -p 8080 --ssl",
+    "build": "node init && rollup -c utils/build/rollup.config.js",
+    "build-module": "node init && rollup -c utils/build/rollup.config.js --configOnlyModule",
+    "build-docs": "node init && jsdoc -c utils/docs/jsdoc.config.json",
+    "dev": "node init && node utils/build/dev.js && servez -p 8080",
+    "dev-ssl": "node init && node utils/build/dev.js && servez -p 8080 --ssl",
     "preview": "concurrently --names \"ROLLUP,HTTP\" -c \"bgBlue.bold,bgGreen.bold\" \"rollup -c utils/build/rollup.config.js -w -m inline\" \"servez -p 8080\"",
     "preview-ssl": "concurrently --names \"ROLLUP,HTTPS\" -c \"bgBlue.bold,bgGreen.bold\" \"rollup -c utils/build/rollup.config.js -w -m inline\" \"servez -p 8080 --ssl\"",
     "lint-core": "eslint src",
